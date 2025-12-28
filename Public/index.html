@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SkyWings Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>✈️ Group-12 Booking</h1>
+      <p>Your journey begins Now— Add / View / Book / Update / Delete flights</p>
+    </div>
+    <div class="content">
+      <div id="auth">
+        <div class="tab-row">
+          <button class="tab-btn active" onclick="showAuthTab('login')">Login</button>
+          <button class="tab-btn" onclick="showAuthTab('register')">Register</button>
+        </div>
+        <div id="authMessage" class="message"></div>
+
+        <div id="loginTab">
+          <label>Email</label>
+          <input id="loginEmail" type="email" placeholder="you@example.com" />
+          <label>Password</label>
+          <input id="loginPassword" type="password" placeholder="password" />
+          <button class="btn btn-primary" onclick="handleLogin()">Login</button>
+        </div>
+
+        <div id="registerTab" style="display:none;margin-top:12px">
+          <label>Email</label><input id="registerEmail" type="email" />
+          <label>Password</label><input id="registerPassword" type="password" />
+          <button class="btn btn-primary" onclick="handleRegister()">Register</button>
+        </div>
+      </div>
+      <div id="dashboard" style="display:none">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div>👋 Welcome <strong id="userEmail"></strong></div>
+          <div>
+            <button class="btn btn-secondary" onclick="handleLogout()">Logout</button>
+          </div>
+        </div>
+
+        <div class="tab-row">
+          <button class="tab-btn active" id="btn-search" onclick="switchDashTab('search')">Search Flights</button>
+          <button class="tab-btn" id="btn-view" onclick="switchDashTab('view')">View All</button>
+          <button class="tab-btn" id="btn-add" onclick="switchDashTab('add')">Add Flight</button>
+          <button class="tab-btn" id="btn-book" onclick="switchDashTab('book')">Book Ticket</button>
+          <button class="tab-btn" id="btn-update" onclick="switchDashTab('update')">Update Flight</button>
+          <button class="tab-btn" id="btn-delete" onclick="switchDashTab('delete')">Delete Flight</button>
+        </div>
+
+        <div id="dashMessage" class="message"></div>
+
+        <div class="sections">
+          <div id="section-search" class="section active">
+            <div style="margin-bottom:12px">
+              <input id="searchSource" placeholder="Source (partial allowed)" style="margin-bottom:8px" />
+              <input id="searchDestination" placeholder="Destination (partial allowed)" style="margin-bottom:8px" />
+              <input id="searchDate" placeholder="DD/MM/YYYY" style="margin-bottom:8px" />
+              <button class="btn btn-success" onclick="searchFlights()">Search</button>
+            </div>
+            <div id="searchResults" class="grid"></div>
+          </div>
+
+          <div id="section-view" class="section">
+            <h3>All Flights</h3>
+            <div id="viewFlightsList" class="grid"></div>
+          </div>
+
+
+          <div id="section-add" class="section">
+            <h3>Add Flight</h3>
+            <label>Flight Number</label><input id="addFlightNo" type="number" />
+            <label>Source</label><input id="addSource" type="text" />
+            <label>Destination</label><input id="addDestination" type="text" />
+            <label>Date</label><input id="addDate" type="text" placeholder="DD/MM/YYYY" />
+            <label>Seats</label><input id="addSeats" type="number" />
+            <label>Price</label><input id="addPrice" type="number" value="0" />
+            <button class="btn btn-primary" onclick="addFlight()">Add Flight</button>
+          </div>
+
+          <div id="section-book" class="section">
+            <h3>Book Ticket</h3>
+            <label>Pick Flight (use View or Search to see flight number)</label>
+            <input id="bookFlightNo" type="number" placeholder="Flight number" />
+            <label>Seats to book</label><input id="bookSeats" type="number" value="1" />
+            <button class="btn btn-success" onclick="bookTicket()">Book Now</button>
+            <div id="bookMessage" class="message"></div>
+          </div>
+
+          <div id="section-update" class="section">
+            <h3>Update Flight</h3>
+            <label>Flight Number (existing)</label><input id="uFlightNo" type="number" />
+            <label>Source</label><input id="uSource" type="text" />
+            <label>Destination</label><input id="uDestination" type="text" />
+            <label>Date</label><input id="uDate" type="text" />
+            <label>Seats</label><input id="uSeats" type="number" />
+            <label>Price</label><input id="uPrice" type="number" />
+            <button class="btn btn-primary" onclick="updateFlight()">Update</button>
+            <div id="updateMsg" class="message"></div>
+          </div>
+
+          <div id="section-delete" class="section">
+            <h3>Delete Flight</h3>
+            <label>Flight Number to delete</label><input id="dFlightNo" type="number" />
+            <button class="btn btn-secondary" onclick="deleteFlight()">Delete</button>
+            <div id="deleteMsg" class="message"></div>
+          </div>
+        </div>
+
+        <div class="footer-note">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal" class="modal">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <script src='class.js'> </script>
+</body>
+
+</html>
